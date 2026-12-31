@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "status", "customerId", "items", "total", "currency"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ORD-[0-9]+$" },
+    "status": { "enum": ["CREATED", "PAID", "CANCELLED"] },
+    "customerId": { "type": "string", "minLength": 1 },
+    "total": { "type": "number", "minimum": 0 },
+    "currency": { "const": "INR" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sku", "quantity", "unitPrice"],
+        "properties": {
+          "sku": { "type": "string" },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "unitPrice": { "type": "number", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

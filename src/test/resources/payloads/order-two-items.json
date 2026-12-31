@@ -1,0 +1,7 @@
+{
+  "customerId": "CUST-FILE",
+  "items": [
+    { "sku": "BAG-01", "quantity": 1 },
+    { "sku": "CAP-07", "quantity": 2 }
+  ]
+}
